@@ -26,8 +26,8 @@ Un pipeline de datos en Python que extrae publicaciones de la red social Bluesky
 1. **Clonar repositorio e instalar dependencias con uv:**
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd <NOMBRE_DE_LA_CARPETA>
+git clone https://github.com/Antoniolp03/Especializacion.git
+cd "Especializacion/Sistemas Big Data/Tema 1/Actividad_1.3"
 uv venv
 source .venv/bin/activate  # En Windows: .venv\Scripts\activate
 uv pip install -r requirements.txt
