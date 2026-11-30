@@ -1,0 +1,546 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "a072aa8087949dd34686ac63171f8758",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"boletin-1-numpy-arrays-formas-y-operaciones\">Bolet\u00edn 1 \u00b7 NumPy: arrays, formas y operaciones</h1>\n<span class=\"paragraph\"><strong>Machine Learning \u00b7 Unidad 1 \u00b7 Cap\u00edtulo 1.4</strong></span>\n<span class=\"paragraph\">Este bolet\u00edn tiene <strong>10 ejercicios</strong> y sigue el orden del cap\u00edtulo, con el caso\nconductor de TechShop:</span>\n<table>\n<thead>\n<tr>\n<th>Bloque</th>\n<th>Ejercicios</th>\n<th>Tema</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 \u00b7 Forma y tipo</td>\n<td>1 a 3</td>\n<td>dimensiones, <code>shape</code>, <code>dtype</code>, creaci\u00f3n de arrays y construcci\u00f3n de <code>X</code> e <code>y</code></td>\n</tr>\n<tr>\n<td>2 \u00b7 Seleccionar y operar</td>\n<td>4 a 6</td>\n<td>indexaci\u00f3n, operaciones vectorizadas y m\u00e1scaras booleanas</td>\n</tr>\n<tr>\n<td>3 \u00b7 Estad\u00edstica y datos incompletos</td>\n<td>7 y 8</td>\n<td><code>axis</code>, orden, percentiles, <code>NaN</code>, copias y vistas</td>\n</tr>\n<tr>\n<td>4 \u00b7 Hacia el modelo</td>\n<td>9 y 10</td>\n<td><em>broadcasting</em>, distancias, simulaci\u00f3n reproducible y predicci\u00f3n con <code>X @ w</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">La dificultad <strong>sube de forma gradual</strong>: los ejercicios 1 a 3 son b\u00e1sicos y\nel 10 integra casi todo lo anterior.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "d84ec76b65270259e26cd9532d3a9cb2",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "625fbfb52e5acb1c512284dca1c99b5f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"como-trabajar-con-este-boletin\">C\u00f3mo trabajar con este bolet\u00edn</h2>\n<span class=\"paragraph\"><strong>Estructura de cada ejercicio.</strong></span>\n<ol>\n<li>Una celda con el <strong>enunciado</strong>.</li>\n<li>Una celda de <strong>c\u00f3digo</strong> con los datos ya escritos y huecos para tu soluci\u00f3n.\n   Escribe tu c\u00f3digo debajo de cada apartado.</li>\n<li>Una celda <strong>\u00abTu respuesta\u00bb</strong>: es texto en Markdown. Haz <strong>doble clic</strong>\n   sobre ella para editarla y escribe tu explicaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\"><strong>Reglas de marimo que debes conocer.</strong></span>\n<ul>\n<li>En marimo <strong>un nombre solo puede crearse en una celda</strong>: eso incluye\n  variables, variables de un <code>for</code>, funciones y las importaciones. Si dos\n  celdas crean el mismo nombre, marimo marca un error. La soluci\u00f3n es usar\n  nombres distintos en cada ejercicio o empezar el nombre por <code>_</code>\n  (<code>_columna</code>), que lo deja como privado de esa celda.</li>\n<li><strong>No modifiques</strong> los arrays de datos que aparecen al principio de cada\n  celda, salvo que el enunciado lo pida. Cuando necesites cambiar uno,\n  trabaja sobre una <strong>copia</strong> (<code>.copy()</code>).</li>\n<li>Muestra los resultados con <code>print()</code>. Aparecen en la salida de la celda.</li>\n<li>Las operaciones deben ser <strong>vectorizadas</strong>: sin bucles de Python sobre los\n  elementos de un array, salvo que el enunciado lo pida.</li>\n<li>Cuando el enunciado pida <strong>comprobar</strong> algo, hazlo con <code>assert</code> o con\n  <code>np.allclose</code>; no basta con mirar los n\u00fameros a ojo.</li>\n<li>La <strong>primera celda</strong> (<code>import marimo as mo</code>) es necesaria para que\n  funcionen las celdas de texto: no la borres ni la modifiques.</li>\n<li>Antes de entregar, comprueba que <strong>no queda ninguna celda con error</strong>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Qu\u00e9 se valora.</strong> Cada ejercicio punt\u00faa sobre 1 punto. Se valora que el\nresultado sea correcto, que el c\u00f3digo est\u00e9 <strong>comentado y sea legible</strong>\n(nombres descriptivos) y que <strong>justifiques</strong> las decisiones en las celdas\n\u00abTu respuesta\u00bb. Un resultado correcto sin explicaci\u00f3n no obtiene la\npuntuaci\u00f3n completa.</span>\n<span class=\"paragraph\"><strong>Un h\u00e1bito que te ayudar\u00e1.</strong> Antes de ejecutar una celda, <strong>predice en voz\nalta la <code>shape</code></strong> de cada resultado. Casi todos los errores de NumPy y de\nscikit-learn se resuelven mirando las formas.</span>\n<span class=\"paragraph\"><strong>Entrega.</strong> Guarda el archivo y entr\u00e9galo en la tarea correspondiente de Moodle.</span>\n<span class=\"paragraph\"><strong>Ampliaciones.</strong> Los apartados marcados como <em>Ampliaci\u00f3n (opcional)</em> no son\nnecesarios para entregar el bolet\u00edn.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "e1a43315460159fc05a2392b75e291b4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"importaciones\">Importaciones</h2>\n<span class=\"paragraph\">No modifiques esta celda salvo para <strong>a\u00f1adir</strong> importaciones.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "1086d45c00a5f71fbb722de3dab85874",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "64e5b370b6b3a88409b5cb8bdb577d20",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-1-forma-y-tipo\">Bloque 1 \u00b7 Forma y tipo</h1>\n<h2 id=\"ejercicio-1-radiografia-de-arrays\">Ejercicio 1 \u00b7 Radiograf\u00eda de arrays</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.4 \u00b7 secci\u00f3n 2</em></span>\n<span class=\"paragraph\">Antes de que un modelo reciba datos, hay que saber <strong>qu\u00e9 estructura</strong> son:\n\u00bfun n\u00famero, una lista, una tabla, un mont\u00f3n de tablas? Para el equipo de\nTechShop se han preparado siete arrays. Antes de ejecutar nada, <strong>intenta\npredecir</strong> su <code>shape</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Con un bucle sobre el diccionario <code>arrays_ej1</code>, imprime <strong>una l\u00ednea por\n   array</strong> con este formato (con los valores reales):\n   <code>nombre: ndim=\u2026, shape=\u2026, size=\u2026, dtype=\u2026</code>.</li>\n<li>Comprueba con <code>assert</code> que <code>ventas_tensor.size</code> es igual al producto de los\n   n\u00fameros de su <code>shape</code> (<code>4 * 7 * 3</code>).</li>\n<li>Muestra <code>columna_vector</code>, <code>columna_matriz</code> y <code>fila_matriz</code>. Observa que\n   los tres contienen n\u00fameros de una sola \u00abl\u00ednea\u00bb, pero no son lo mismo.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: completa la tabla y contesta las preguntas.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "d63aee8101529bf91f891f81972c316c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Nombre: precio_producto, ndim = 0, shape = (), size = 1, dtype = float64\nNombre: visitas_semana, ndim = 1, shape = (4,), size = 4, dtype = int64\nNombre: tabla_producto, ndim = 2, shape = (3, 2), size = 6, dtype = float64\nNombre: ventas_tensor, ndim = 3, shape = (4, 7, 3), size = 84, dtype = float64\nNombre: columna_vector, ndim = 1, shape = (3,), size = 3, dtype = float64\nNombre: columna_matriz, ndim = 2, shape = (3, 1), size = 3, dtype = float64\nNombre: fila_matriz, ndim = 2, shape = (1, 3), size = 3, dtype = int64\nLa comprobaci\u00f3n pasa\n[120. 250.  80.]\n[[120.]\n [250.]\n [ 80.]]\n[[1 2 3]]\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "43c156b67143f65ae35d19265a32e702",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Clasifica cada array como <strong>escalar, vector, matriz o tensor</strong> y di en una\nfrase qu\u00e9 representa en TechShop:</span>\n<table>\n<thead>\n<tr>\n<th>Array</th>\n<th>Tipo</th>\n<th>Qu\u00e9 representa</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>precio_producto</code></td>\n<td>Escalar</td>\n<td>Un valor \u00fanico est\u00e1tico, concretamente el precio de venta de un art\u00edculo individual.</td>\n</tr>\n<tr>\n<td><code>visitas_semana</code></td>\n<td>Vector</td>\n<td>Una serie unidimensional de datos, como el registro de visitas acumuladas por diferentes productos o en distintos d\u00edas.</td>\n</tr>\n<tr>\n<td><code>tabla_producto</code></td>\n<td>Matriz</td>\n<td>Una tabla de datos estructurada donde cada fila es un producto y las columnas son sus distintas caracter\u00edsticas.</td>\n</tr>\n<tr>\n<td><code>ventas_tensor</code></td>\n<td>Tensor</td>\n<td>Un cubo de datos multidimensional que cruza 3 variables simult\u00e1neamente: 4 productos, a lo largo de 7 d\u00edas, midiendo 3 m\u00e9tricas diferentes.</td>\n</tr>\n<tr>\n<td><code>columna_vector</code></td>\n<td>Vector</td>\n<td>Una \u00fanica columna de datos extra\u00edda de la tabla, aplanada como una lista simple.</td>\n</tr>\n<tr>\n<td><code>columna_matriz</code></td>\n<td>Matriz</td>\n<td>La misma columna extra\u00edda de la tabla, pero manteniendo su estructura bidimensional original para poder operar matem\u00e1ticamente con ella.</td>\n</tr>\n<tr>\n<td><code>fila_matriz</code></td>\n<td>Matriz</td>\n<td>Un \u00fanico registro que mantiene la estructura de matriz bidimensional.</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Preguntas.</strong></span>\n<ol>\n<li>\u00bfPor qu\u00e9 <code>tabla_producto</code> es <code>float64</code> si las visitas son enteros?</li>\n</ol>\n<span class=\"paragraph\">Porque los arrays de NumPy son de tipado homog\u00e9neo, solo pueden contener un \u00fanico tipo de dato para operar de forma eficiente en memoria.</span>\n<ol start=\"2\">\n<li>De <code>columna_vector</code> y <code>columna_matriz</code>, \u00bfcu\u00e1l pasar\u00edas a scikit-learn como\n   <code>X</code> con una sola caracter\u00edstica y cu\u00e1l como <code>y</code>? \u00bfPor qu\u00e9?</li>\n</ol>\n<span class=\"paragraph\">Pasar\u00eda columna_matriz como X porque Scikit-learn exige que X sea una estructura de dos dimensiones, es decir, una matriz. Pasar\u00eda columna_vector como y porque Scikit-learn exige que la etiqueta a predecir sea una estructura plana de una sola dimensi\u00f3n.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "ed95dbbfb970d133c39c012dd547f3b2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-2-tipos-de-datos-ni-todo-es-float64-ni-todo-cabe\">Ejercicio 2 \u00b7 Tipos de datos: ni todo es <code>float64</code> ni todo cabe</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.4 \u00b7 secciones 3.1 a 3.3</em></span>\n<span class=\"paragraph\">Un array guarda <strong>un solo tipo</strong> (<code>dtype</code>). Eso lo hace r\u00e1pido, pero trae dos\nsorpresas: NumPy convierte tipos sin avisar y los enteros peque\u00f1os <strong>se\ndesbordan</strong> sin dar error.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea un array con <code>mezcla_numeros</code> y otro con <code>mezcla_con_texto</code>. Muestra\n   cada array y su <code>dtype</code>.</li>\n<li>Convierte <code>valoraciones_decimales</code> a enteros con <code>astype(int)</code> y muestra el\n   resultado. Despu\u00e9s hazlo <strong>bien</strong>: redondea primero y convierte despu\u00e9s.\n   Muestra los dos resultados.</li>\n<li>Suma <code>50</code> a <code>stock_almacen</code> (un array de <code>int8</code>) y muestra el resultado.\n   Despu\u00e9s corrige el problema convirtiendo antes a <code>int64</code> y vuelve a\n   sumar.</li>\n<li>Crea con funciones de NumPy (sin escribir los valores a mano) y muestra\n   <code>shape</code> y <code>dtype</code> de cada uno:<ul>\n<li>cinco precios <strong>equiespaciados</strong> de 10 a 50 (ambos incluidos);</li>\n<li>una matriz de ceros decimales de 3 filas \u00d7 4 columnas;</li>\n<li>la matriz identidad de 3 \u00d7 3;</li>\n<li>los enteros 0, 25, 50 y 75.</li>\n</ul>\n</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: explica por qu\u00e9 mezclar un texto convierte todo el array\nen texto, y por qu\u00e9 el apartado 3 es peligroso aunque no d\u00e9 ning\u00fan error.\nExplica tambi\u00e9n qu\u00e9 error dar\u00eda <code>np.zeros(3, 4)</code> y c\u00f3mo se escribe bien. (No\nejecutes esa l\u00ednea.)</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "2dbfda1ca440c4fe6b16063b7dd693ff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Array n\u00fameros: [3.  4.5 7. ], dtype = float64\nArray texto: ['3' '4.5' '7'], dtype = <U32\n[4 2 3 4]\n[5 3 4 4]\n[-106  -86 -116]\n[150 170 140]\nEquiespaciados de 10 a 50-> shape = (5,), dtype = float64\nMatriz de ceros decimales -> shape = (3, 4), dtype = float64\nMatriz identidad -> shape = (3, 3), dtype = float64\nMatriz enteros -> shape = (4,), dtype = int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "ca320685269d8fffcd535f8c6b0a2acf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Si a\u00f1adimos un valor de texto a un array, el array completo pasa a ser de tipo de texto ya que el array \u00fanicamente puede ser de un valor, por lo tanto, un texto no puede ser un tipo int o float, en cambio, un n\u00famero si podr\u00eda llegar a ser una cadena de caracteres.</span>\n<span class=\"paragraph\">En el apartado 3, la acci\u00f3n que hacemos es peligrosa ya que cuando sumamos 50, alcanzamos el l\u00edmite del tipo que ten\u00eda, en este caso int8, por lo tanto continu\u00f3 sumando desde el primer n\u00famero disponible, es decir, desde los n\u00fameros negativos.</span>\n<span class=\"paragraph\">La funci\u00f3n np.zeros(3, 4) dar\u00eda un error ya que para poder crear una matriz, tenemos que a\u00f1adir los valores con forma de tupla, es decir, np.zeros((3, 4)).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "9bfbfb8b7d65cb78dc9636c799bd0ad6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-3-construir-x-e-y\">Ejercicio 3 \u00b7 Construir <code>X</code> e <code>y</code></h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.4 \u00b7 secciones 4 y 5</em></span>\n<span class=\"paragraph\">scikit-learn (Unidad 3) exige que las caracter\u00edsticas sean una <strong>matriz <code>X</code> de\nforma <code>(n, p)</code></strong> (<code>n</code> observaciones, <code>p</code> caracter\u00edsticas) y el objetivo, un\n<strong>vector <code>y</code> de forma <code>(n,)</code></strong>. Casi todos los errores de principiante son de\nforma. Vas a prepararlas a mano.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Construye <code>X</code> con <code>np.column_stack</code> a partir de <code>visitas</code>, <code>valoraciones</code> y\n   <code>precios</code>, e <code>y</code> a partir de <code>unidades</code>. Muestra <code>shape</code> y <code>dtype</code> de cada\n   uno. Comprueba con <code>assert</code> que <code>X</code> es 2D, que <code>y</code> es 1D y que tienen el\n   <strong>mismo n\u00famero de filas</strong>.</li>\n<li>Prepara una <code>X</code> con <strong>una sola caracter\u00edstica</strong> (solo <code>visitas</code>) de forma\n   <code>(8, 1)</code> de dos maneras distintas. Muestra tambi\u00e9n <code>visitas</code> tal cual y\n   <code>visitas.reshape(1, -1)</code>, y escribe sus tres <code>shape</code>.</li>\n<li><code>tensor_ventas</code> guarda, para cada uno de los 8 productos, 7 d\u00edas \u00d7 2 medidas\n   (unidades y devoluciones). Convi\u00e9rtelo en una <strong>matriz con una fila por\n   producto</strong> usando <code>reshape</code> y el comod\u00edn <code>-1</code>. Comprueba con\n   <code>np.array_equal</code> que la fila 0 de la matriz es <code>tensor_ventas[0].ravel()</code>.</li>\n<li>Haz ahora <code>tensor_ventas.reshape(7, -1)</code>. Muestra su <code>shape</code> y comprueba (de\n   nuevo con <code>np.array_equal</code>) si su fila 0 coincide con\n   <code>tensor_ventas[0].ravel()</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 mensaje dar\u00eda scikit-learn si le pasaras <code>visitas</code>\nde forma <code>(8,)</code> como <code>X</code>, y c\u00f3mo se arregla? \u00bfPor qu\u00e9 el apartado 4 <strong>no da\nerror</strong> aunque est\u00e9 mal?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "f6bfd2c3e6daa91996cf3d86b4704835",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "x -> shape = (8, 3), dtype = float64\ny -> shape = (8,), dtype = int64\nTodas las comprobaciones pasan\nvisitas: [120 250  80 300 170 210  95 140] -> shape: (8,)\nx_visitas_1 -> shape: (8, 1)\nx_visitas_2 -> shape: (8, 1)\nvisitas_fila: [[120 250  80 300 170 210  95 140]] -> shape: (1, 8)\nTrue\n(7, 16) False\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "d27930eb8b015f5f6db441d379ce5d39",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Scikit-learn lanzar\u00e1 un ValueError: Expected 2D array, got 1D array instead, porque siempre exige una matriz bidimensional de observaciones por caracter\u00edsticas.</span>\n<span class=\"paragraph\">El apartado 4 no da error porque reshape solo comprueba que el n\u00famero total de elementos sea compatible, sin entender el significado de cada eje.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "0fc99f5a53915f165e2c55e27ca84dcd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-2-seleccionar-y-operar\">Bloque 2 \u00b7 Seleccionar y operar</h1>\n<h2 id=\"ejercicio-4-elegir-datos-con-indices-y-slicing\">Ejercicio 4 \u00b7 Elegir datos con \u00edndices y <em>slicing</em></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4 \u00b7 secci\u00f3n 6</em></span>\n<span class=\"paragraph\">La matriz <code>unidades_mensuales</code> guarda las unidades vendidas por TechShop:\n<strong>una fila por producto</strong> y <strong>una columna por mes</strong> (de enero a junio). Los\nnombres de los productos est\u00e1n en el vector <code>productos_nombres</code>, en el mismo\norden que las filas.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, con \u00edndices (sin bucles):</span>\n<ol>\n<li>Muestra las ventas del <strong>monitor en marzo</strong>, las ventas de <strong>todos los\n   productos en junio</strong> (\u00faltima columna, con \u00edndice negativo) y la <strong>fila\n   completa del port\u00e1til</strong>.</li>\n<li>Con <em>slicing</em>, muestra la submatriz de los <strong>tres primeros productos</strong> y\n   los <strong>tres \u00faltimos meses</strong>, y la de <strong>todos los productos en los meses\n   alternos</strong> (enero, marzo y mayo). Escribe la <code>shape</code> de cada una.</li>\n<li>Con una <strong>lista de \u00edndices</strong>, muestra las ventas completas de teclado, hub\n   y rat\u00f3n (filas 0, 4 y 5) y, usando la misma lista, sus nombres.</li>\n<li>Trabajando sobre una <strong>copia</strong>, corrige los datos: el hub vendi\u00f3 <strong>240</strong> en\n   abril (no 230) y el port\u00e1til vendi\u00f3 <strong>24</strong> en enero (no 20). Muestra las\n   dos filas corregidas y comprueba que <code>unidades_mensuales</code> <strong>no ha\n   cambiado</strong>.</li>\n<li>Muestra la <code>shape</code> de <code>unidades_mensuales[:, 1]</code>, de\n   <code>unidades_mensuales[:, [1]]</code>, de <code>unidades_mensuales[1]</code> y de\n   <code>unidades_mensuales[1:2]</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfincluye <code>unidades_mensuales[1:4]</code> la fila 4? \u00bfQu\u00e9\ndiferencia hay entre <code>[:, 1]</code> y <code>[:, [1]]</code>, y cu\u00e1ndo necesitar\u00edas cada una?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "ec338ed87ffd9174d5ced10913c3db22",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Ventas del monitor en marzo -> 45\nVentas de todos los productos en junio -> [180  60 100  35 250 190]\nFila completa del port\u00e1til -> [20 25 22 30 28 35]\nSubmatriz 1 (shape=(3, 3)):\n[[110 160 180]\n [ 50  52  60]\n [ 95  90 100]]\nSubmatriz 2 (shape=(6, 3)):\n[[120 150 160]\n [ 40  45  52]\n [ 75  70  90]\n [ 20  22  28]\n [200 210 220]\n [150 155 185]]\nLista \u00edndice ventas -> [[120 135 150 110 160 180]\n [200 190 210 230 220 250]\n [150 160 155 170 185 190]]\nLista \u00edndice nombre -> ['teclado' 'hub' 'rat\u00f3n']\nFila hub cambiada -> [200 190 210 240 220 250]\nFila port\u00e1til cambiada -> [24 25 22 30 28 35]\nArray original sin cambiar -> [[120 135 150 110 160 180]\n [ 40  38  45  50  52  60]\n [ 75  80  70  95  90 100]\n [ 20  25  22  30  28  35]\n [200 190 210 230 220 250]\n [150 160 155 170 185 190]]\nshape = (6,)\nshape = (6, 1)\nshape = (6,)\nshape = (1, 6)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "39859634c7418e176319a0d943d39c89",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">La fila 4 no se incluye en unidades_mensuales[1:4] ya que solo llega hasta la 3. La diferencia entre [:, 1] y [:, [1]] est\u00e1 en la dimensi\u00f3n resultante, ya que el primero devuelve un vector 1D y el segundo devuelve una matriz 2D. Podemos usar [:, 1] cuando queramos calcular m\u00e9tricas simples de esa columna, en cuanto a [:, [1]], es m\u00e1s conveniente usarlo para scikit-learn.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "9ceb31df3ac1a64d110c14e5382c7d7d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-5-operaciones-vectorizadas-y-rendimiento\">Ejercicio 5 \u00b7 Operaciones vectorizadas y rendimiento</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4 \u00b7 secciones 1 y 7</em></span>\n<span class=\"paragraph\">Vectorizar es aplicar una operaci\u00f3n a <strong>todo el array a la vez</strong>, sin bucle de\nPython. Es m\u00e1s corto, m\u00e1s legible y mucho m\u00e1s r\u00e1pido. Lo comprobar\u00e1s con tus\npropias medidas.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, sin bucles en los apartados 1 a 3:</span>\n<ol>\n<li>Con los arrays <code>precios_prod</code>, <code>costes_prod</code> y <code>unidades_prod</code>, calcula:<ul>\n<li><code>importes</code>: el importe vendido de cada producto;</li>\n<li><code>precios_iva</code>: el precio con un 21 % de IVA, redondeado a 2 decimales;</li>\n<li><code>margen_pct</code>: el margen sobre el precio, en porcentaje y con 1 decimal\n (<code>(precio \u2212 coste) / precio \u00b7 100</code>).\n   Muestra los tres.</li>\n</ul>\n</li>\n<li>Los descuentos que han pedido los comerciales est\u00e1n en <code>descuentos_pedidos</code>\n   (en %). La pol\u00edtica de TechShop <strong>no permite m\u00e1s de un 30 %</strong>: usa\n   <code>np.clip</code> para limitarlos (y que ninguno sea negativo). Calcula tambi\u00e9n el\n   <code>np.log</code> de los <code>importes</code>, redondeado a 2 decimales. Muestra ambos.</li>\n<li>Calcula el importe con IVA de dos formas: <code>(precios_prod * 1.21) *\n   unidades_prod</code> y <code>precios_prod * (unidades_prod * 1.21)</code>. Compara los dos\n   resultados primero con <code>==</code> (usa <code>.all()</code>) y despu\u00e9s con <code>np.allclose</code>.\n   Muestra qu\u00e9 elementos difieren con <code>==</code>.</li>\n<li><strong>Rendimiento.</strong> Con <code>precios_millon</code> (un mill\u00f3n de precios) y su versi\u00f3n en\n   lista <code>lista_millon</code>, calcula el precio con IVA (\u00d71.21) de dos formas:\n   con una <em>list comprehension</em> y con una operaci\u00f3n vectorizada. Mide el\n   tiempo de cada una con <code>time.perf_counter()</code> y muestra los dos tiempos en\n   milisegundos y cu\u00e1ntas veces es m\u00e1s r\u00e1pida la de NumPy. Comprueba con\n   <code>np.allclose</code> que los dos resultados coinciden.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 la versi\u00f3n de NumPy es m\u00e1s r\u00e1pida? \u00bfPor qu\u00e9\n<code>==</code> falla en el apartado 3 aunque las dos f\u00f3rmulas sean matem\u00e1ticamente\niguales? Y \u00bfen qu\u00e9 situaci\u00f3n <strong>no</strong> compensa vectorizar?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "518d6c5848a118caa217a5d9dab8b797",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Importes -> [ 3956.4 27967.5  2396.  65520.   2750.  12269.4]\nPrecios con iva -> [ 53.19 225.6   72.48 377.52  33.28 114.2 ]\nMargen -> [31.8 24.9 30.7 19.9 33.8 25.8]\nDescuentos -> [ 5 12 30  0 22 30]\nImportes -> [ 8.28 10.24  7.78 11.09  7.92  9.41]\nFalse\nTrue\n\u00cdndices que difieren: [5]\nList comprehension -> 43.61 ms\nVectorizado:  1.70 ms\nNumPy es 25.6 veces m\u00e1s r\u00e1pido\nCoinciden: -> True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "57d02200669ce89f4f905575bfc91028",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">NumPy es m\u00e1s r\u00e1pido porque guarda todos los n\u00fameros seguidos en memoria con el mismo tipo y hace el c\u00e1lculo en C, mientras que Python recorre objetos sueltos uno a uno comprobando su tipo en cada vuelta.</span>\n<span class=\"paragraph\">El operador == falla porque los ordenadores aproximan los decimales en binario, cambiar el orden de los par\u00e9ntesis altera el redondeo intermedio y genera una diferencia min\u00fascula que == rechaza, pero np.allclose acepta.</span>\n<span class=\"paragraph\">No compensa vectorizar cuando hay muy pocos datos, cuando cada paso depende del resultado anterior o cuando la operaci\u00f3n crea arrays intermedios que saturan la memoria RAM.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "bbe3f03982f2f445249a6a02ffec2e1f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-6-mascaras-booleanas-filtrar-contar-y-modificar\">Ejercicio 6 \u00b7 M\u00e1scaras booleanas: filtrar, contar y modificar</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4 \u00b7 secci\u00f3n 8</em></span>\n<span class=\"paragraph\">Una <strong>m\u00e1scara</strong> es un array de <code>True</code>/<code>False</code> que se usa para seleccionar los\nelementos que cumplen una condici\u00f3n. Es la herramienta con la que filtrar\u00e1s\nobservaciones en todo el curso. Aqu\u00ed tienes 40 productos con sus visitas,\nvaloraci\u00f3n y unidades vendidas. Cuidado: la captura de valoraciones tiene\n<strong>errores</strong> (valores mayores que 5).</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea la m\u00e1scara <code>populares</code> (m\u00e1s de <strong>250 visitas</strong>). Muestra cu\u00e1ntos\n   productos hay y qu\u00e9 porcentaje del cat\u00e1logo representan (con un decimal),\n   <strong>sin bucles</strong>: usa las propiedades de la m\u00e1scara.</li>\n<li>Crea la m\u00e1scara <code>trampa</code>: populares <strong>y</strong> con valoraci\u00f3n <strong>menor que 3.0</strong>\n   (mucho tr\u00e1fico, mala reputaci\u00f3n). Muestra cu\u00e1ntos son y las <strong>posiciones</strong>\n   en que est\u00e1n (<code>np.flatnonzero</code>).</li>\n<li>Filtra <strong><code>X</code> e <code>y</code> con la misma m\u00e1scara</strong> <code>populares</code> y comprueba con\n   <code>assert</code> que siguen alineadas. Muestra las unidades medias de los\n   populares y del resto (<code>~populares</code>), con un decimal.</li>\n<li>Cuenta cu\u00e1ntas valoraciones son <strong>mayores que 5</strong>. Sobre una <strong>copia</strong> de\n   las valoraciones, ponlas a <code>5.0</code> modificando con la m\u00e1scara y comprueba\n   que el m\u00e1ximo es ahora <code>5.0</code> y que el array original no ha cambiado.</li>\n<li>Con <code>np.where</code>, crea un vector de etiquetas: <code>\"alta\"</code> si las unidades\n   superan la <strong>mediana</strong> de las unidades y <code>\"baja\"</code> en caso contrario.\n   Muestra cu\u00e1ntas de cada tipo hay.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 <code>(visitas_cat &gt; 250) and (valoraciones_cat &lt; 3.0)</code> da error y\nc\u00f3mo se escribe bien? \u00bfQu\u00e9 ocurrir\u00eda si filtraras <code>X</code> pero no <code>y</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "1fc0ab30549dff666b272add528d6451",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Populares -> productos = 18, porcentaje = 45.0\nTrampa -> cantidad = 8, posiciones = [ 6 11 19 20 28 33 36 38]\nAlineadas -> X_pop = (18, 2), y_pop = (18,)\nUnidades medias -> populares = 117.8, resto = 85.6\nValoraciones > 5 = 3\nM\u00e1ximo copia -> 5.0, array original [4.9 2.6 3.7 3.5 3.1 5.7 2.7 4.4 4.6 2.4 3.4 2.8 2.2 4.7 3.3 2.4 4.  6.2\n 4.7 2.7 2.1 2.6 3.  3.4 4.7 4.1 3.  2.1 2.5 5.  5.3 4.1 2.2 2.1 4.5 3.8\n 2.9 3.  2.3 2.5]\nEtiquetas -> alta = 19, baja = 21\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "3d6d3ceece4ec8264959a122f790a671",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">(visitas_cat &gt; 250) and (valoraciones_cat &lt; 3.0) da un ValueError porque el operador and de Python solo sirve para un \u00fanico True o False, no para un array entero de booleanos. Para combinar m\u00e1scaras elemento a elemento en NumPy hay que usar &amp; y mantener los par\u00e9ntesis en cada condici\u00f3n.</span>\n<span class=\"paragraph\">Si filtraras X pero no y, ambos dejar\u00edan de tener el mismo n\u00famero de filas y se perder\u00eda la correspondencia entre cada producto y sus unidades vendidas.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "d0e8662b4b0feb13350b6b03191ba9ea",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-3-estadistica-y-datos-incompletos\">Bloque 3 \u00b7 Estad\u00edstica y datos incompletos</h1>\n<h2 id=\"ejercicio-7-estadisticas-por-eje-orden-y-percentiles\">Ejercicio 7 \u00b7 Estad\u00edsticas por eje, orden y percentiles</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4 \u00b7 secci\u00f3n 9</em></span>\n<span class=\"paragraph\">La matriz <code>ventas_semana</code> recoge las ventas diarias (en \u20ac) de cinco categor\u00edas\nde TechShop durante una semana: <strong>una fila por categor\u00eda</strong> y <strong>una columna por\nd\u00eda</strong> (de lunes a domingo).</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Calcula el total y la media de <strong>toda</strong> la matriz; la media <strong>por\n   categor\u00eda</strong> (una por fila) y la media <strong>por d\u00eda</strong> (una por columna).\n   Muestra cada resultado con su <code>shape</code> y redondea las medias a 1 decimal.</li>\n<li>Con <code>argmax</code> y <code>argmin</code>, muestra el <strong>nombre de la categor\u00eda</strong> con m\u00e1s\n   ventas totales y el <strong>nombre del d\u00eda</strong> con menos ventas totales.</li>\n<li>Muestra un <strong>ranking</strong> de las categor\u00edas de mayor a menor ventas totales,\n   con su total (usa <code>argsort</code>).</li>\n<li>Calcula con <code>np.percentile</code> el primer cuartil (25), el tercer cuartil (75) y\n   el rango intercuart\u00edlico (<code>IQR = Q3 \u2212 Q1</code>) de <strong>todos los valores</strong> de la\n   matriz. Un valor es <em>at\u00edpico</em> si queda fuera del intervalo\n   <code>[Q1 \u2212 1.5 \u00b7 IQR, Q3 + 1.5 \u00b7 IQR]</code>. Muestra <strong>ambos umbrales</strong> y, con\n   <code>np.where(m\u00e1scara)</code>, la categor\u00eda y el d\u00eda de cada valor at\u00edpico (combina\n   las dos condiciones con <code>|</code>).</li>\n<li>Calcula con <code>np.corrcoef</code> la correlaci\u00f3n entre las ventas diarias de\n   <em>Audio</em> y de <em>Perif\u00e9ricos</em> (con 2 decimales), y el acumulado semanal\n   (<code>np.cumsum</code>) de <em>Port\u00e1tiles</em>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 forma tiene el resultado de <code>axis=0</code> y el de\n<code>axis=1</code>, y cu\u00e1l de las dos \u00abhace desaparecer\u00bb las columnas? Mira los valores\nat\u00edpicos del apartado 4: \u00bfes razonable llamarlos as\u00ed? \u00bfQu\u00e9 cambiar\u00edas en el\nc\u00e1lculo? \u00bfTiene sentido el umbral inferior con ventas? Y, sobre la correlaci\u00f3n del apartado 5: \u00bfsignifica que vender audio\n<strong>hace</strong> vender perif\u00e9ricos?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "065d175910b8f6eff7f5379351f60a27",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Total matriz -> 62005, ()\nMedia matriz -> 1771.6, ()\nMedia por categor\u00eda -> [1077.1  823.6 2221.4 4328.6  407.1], (5,)\nMedia por d\u00eda -> [1574. 1551. 1649. 1595. 2090. 2588. 1354.], (7,)\nCategor\u00eda con m\u00e1s ventas -> Port\u00e1tiles\nD\u00eda con menos ventas -> dom\n1. Port\u00e1tiles -> 30300\n2. Monitores -> 15550\n3. Audio -> 7540\n4. Perif\u00e9ricos -> 5765\n5. Accesorios -> 2850\nQ1 = 672.50 | Q3 = 2200.00 | IQR = 1527.50\nUmbral inferior = -1618.75 \u20ac | Umbral superior = 4491.25 \u20ac\nValores at\u00edpicos detectados:\n- Port\u00e1tiles (mi\u00e9): 4500 \u20ac\n- Port\u00e1tiles (vie): 5200 \u20ac\n- Port\u00e1tiles (s\u00e1b): 5600 \u20ac\nCorrelaci\u00f3n Audio vs Perif\u00e9ricos -> 0.96\nAcumulado semanal de Port\u00e1tiles:\nlun: 4200 \u20ac\nmar: 8100 \u20ac\nmi\u00e9: 12600 \u20ac\njue: 16700 \u20ac\nvie: 21900 \u20ac\ns\u00e1b: 27500 \u20ac\ndom: 30300 \u20ac\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "1631430eb9b739e43b4075331687268c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">El resultado de axis=0 tiene forma (7,) y el de axis=1 tiene forma (5,), por lo que la operaci\u00f3n que \u00abhace desaparecer\u00bb las columnas es axis=1.</span>\n<span class=\"paragraph\">Respecto a los valores at\u00edpicos del apartado 4, no es razonable llamarlos as\u00ed porque detecta como at\u00edpicos tres d\u00edas de Port\u00e1tiles que en realidad son cifras normales para esa categor\u00eda por su alto precio, para mejorarlo, calcular\u00eda los cuartiles y el IQR por separado para cada categor\u00eda (axis=1) en lugar de mezclar todas las ventas juntas, ya que tienen escalas muy distintas y as\u00ed tambi\u00e9n se detectar\u00edan picos realmente raros como el s\u00e1bado de Monitores.</span>\n<span class=\"paragraph\">El umbral inferior no tiene sentido con ventas porque sale negativo y las ventas no pueden ser menores que cero.</span>\n<span class=\"paragraph\">Por \u00faltimo, que la correlaci\u00f3n entre Audio y Perif\u00e9ricos sea muy alta no significa que vender audio haga vender perif\u00e9ricos, porque correlaci\u00f3n no implica causalidad; simplemente ambas categor\u00edas suben y bajan a la vez por un factor externo com\u00fan, como que la tienda recibe m\u00e1s clientes los viernes y s\u00e1bados.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "1c39a56b0953fdb41a094a3be66c1fa1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-8-valores-faltantes-copias-y-vistas\">Ejercicio 8 \u00b7 Valores faltantes, copias y vistas</h2>\n<span class=\"paragraph\"><em>Nivel: medio-alto \u00b7 Cap\u00edtulo 1.4 \u00b7 secciones 10 y 13</em></span>\n<span class=\"paragraph\">En datos reales faltan valores. En NumPy un decimal faltante es <code>np.nan</code>, y\ntiene dos propiedades molestas: <strong>contagia</strong> a las operaciones y <strong>no se\npuede buscar con <code>==</code></strong>. Adem\u00e1s, algunas operaciones de NumPy devuelven una\n<strong>vista</strong> (comparte memoria con el original) y no una copia, as\u00ed que\nmodificarla altera los datos de partida. Aqu\u00ed tienes <code>X_nan</code> (visitas y\nvaloraci\u00f3n) e <code>y_nan</code>; a dos productos les falta la valoraci\u00f3n.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Muestra la media de <code>valoraciones_nan</code> con <code>mean()</code> y con <code>np.nanmean</code>;\n   cu\u00e1ntos <code>NaN</code> hay (con <code>np.isnan</code>) y el resultado de\n   <code>(valoraciones_nan == np.nan).sum()</code>.</li>\n<li><strong>Opci\u00f3n A, eliminar.</strong> Crea <code>X_sin_nan</code> e <code>y_sin_nan</code> quitando las\n   observaciones con valoraci\u00f3n faltante, <strong>manteni\u00e9ndolas alineadas</strong>.\n   Muestra sus <code>shape</code> y comprueba con <code>assert</code> que no queda ning\u00fan <code>NaN</code> y\n   que <code>X_sin_nan</code> e <code>y_sin_nan</code> tienen el mismo n\u00famero de filas.</li>\n<li><strong>Opci\u00f3n B, imputar.</strong> En una <strong>copia</strong> de <code>X_nan</code>, sustituye los <code>NaN</code> de\n   la valoraci\u00f3n por la <strong>mediana</strong> (<code>np.nanmedian</code>) de esa columna. Muestra\n   la mediana usada, cu\u00e1ntos <code>NaN</code> quedan en la copia y cu\u00e1ntos en el\n   original.</li>\n<li>La funci\u00f3n <code>imputar_con_media</code> la ha escrito un compa\u00f1ero. Ll\u00e1mala con una\n   <strong>copia</strong> de <code>valoraciones_nan</code> y comprueba cu\u00e1ntos <code>NaN</code> tiene esa copia\n   <strong>despu\u00e9s</strong> de la llamada. Escribe despu\u00e9s <code>imputar_con_media_segura</code>, que\n   haga lo mismo pero <strong>no modifique</strong> el array que recibe, y demuestra con\n   una copia que el argumento conserva sus <code>NaN</code> y que el resultado no\n   comparte memoria con \u00e9l (<code>np.shares_memory</code>).</li>\n<li>Sobre una copia de trabajo de <code>valoraciones_nan</code>, crea <code>vista_cinco =\n   copia[:5]</code> y <code>seleccion = copia[copia &gt; 4]</code>. Muestra si cada una tiene\n   como <code>.base</code> la copia (<code>.base is copia</code>). Despu\u00e9s pon <code>vista_cinco[0] =\n   0.0</code> y muestra <code>copia[0]</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfeliminar o imputar? Justifica tu decisi\u00f3n para este caso\n(2 de 10 observaciones) y di qu\u00e9 riesgo tiene cada opci\u00f3n. Explica por qu\u00e9 la\nfunci\u00f3n del compa\u00f1ero es peligrosa.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "4df6f3c720a6b3438976c2d4caefd7ed",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Media con mean() -> nan\nMedia con np.nanmean -> 3.925\nCantidad de NaN (np.isnan) -> 2\nComparaci\u00f3n con == np.nan -> 0\nshape X_sin_nan -> (8, 2)\nshape y_sin_nan -> (8,)\nMediana usada -> 4.05\nNaN restantes en copia -> 0\nNaN en original -> 2\nNaN en copia_comp despu\u00e9s de imputar_con_media -> 0\nNaN en copia_seg despu\u00e9s de versi\u00f3n segura -> 2\nNaN en resultado -> 0\nComparten memoria -> False\nvista_cinco.base es copia -> True\nseleccion.base es copia -> False\ncopia[0] despu\u00e9s de modificar vista_cinco[0] -> 0.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "a0acba87d3df16150bb9b2be89e8e3ee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-4-hacia-el-modelo\">Bloque 4 \u00b7 Hacia el modelo</h1>\n<h2 id=\"ejercicio-9-broadcasting-estandarizar-y-buscar-el-producto-mas-parecido\">Ejercicio 9 \u00b7 <em>Broadcasting</em>: estandarizar y buscar el producto m\u00e1s parecido</h2>\n<span class=\"paragraph\"><em>Nivel: alto \u00b7 Cap\u00edtulo 1.4 \u00b7 secci\u00f3n 11</em></span>\n<span class=\"paragraph\">El <em>broadcasting</em> permite operar arrays de formas distintas \u00abestirando\u00bb el\npeque\u00f1o. Con \u00e9l se estandariza <code>X</code> (una operaci\u00f3n que ver\u00e1s en casi todos los\nmodelos) y se calculan distancias entre observaciones. Es la base de una idea\nmuy simple de ML: <strong>para predecir un producto nuevo, mira cu\u00e1l se le parece\nm\u00e1s</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Calcula las medias y las desviaciones t\u00edpicas <strong>por columna</strong> de <code>X_prod</code>\n   (<code>axis=0</code>) y estandar\u00edzala con <code>(X_prod - medias) / desvios</code>. Muestra la\n   <code>shape</code> de las medias, de los desv\u00edos y del resultado, y comprueba con\n   <code>np.allclose</code> que cada columna estandarizada tiene media 0 y desviaci\u00f3n 1.</li>\n<li><code>ventas_canal</code> guarda las ventas de cinco productos en tres canales (web,\n   tienda y app). Calcula la <strong>distribuci\u00f3n porcentual por producto</strong> (cada\n   fila debe sumar 100) dividiendo cada fila entre su total con\n   <code>keepdims=True</code>. Comprueba con <code>np.allclose</code> que todas las filas suman<ol start=\"100\">\n<li>Despu\u00e9s, <strong>sin</strong> <code>keepdims</code> y dentro de un <code>try \u2026 except\n   ValueError</code>, intenta la misma divisi\u00f3n e imprime el mensaje del error.</li>\n</ol>\n</li>\n<li>Ha llegado un producto nuevo, <code>nuevo</code> (visitas, valoraci\u00f3n, precio).\n   Calcula su <strong>distancia eucl\u00eddea</strong> a los 12 productos de <code>X_prod</code> con\n   broadcasting (<code>sqrt(suma de (X \u2212 nuevo)\u00b2)</code> por filas) y muestra el \u00edndice y\n   la distancia de los <strong>tres m\u00e1s parecidos</strong>.</li>\n<li>Repite el apartado 3 <strong>estandarizando tambi\u00e9n <code>nuevo</code></strong> con las medias y\n   desv\u00edos de <code>X_prod</code> (no con los suyos propios, que no tiene). Muestra de\n   nuevo los tres m\u00e1s parecidos. Compara el m\u00e1s cercano en cada caso\n   mostrando su fila de <code>X_prod</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: explica qu\u00e9 <code>shape</code> tienen los dos operandos de\n<code>(X_prod - medias)</code> y qu\u00e9 hace NumPy para restarlos; por qu\u00e9 falla el\napartado 2 sin <code>keepdims</code>; y por qu\u00e9 el producto m\u00e1s parecido <strong>cambia</strong> al\nestandarizar y cu\u00e1l de los dos resultados es m\u00e1s razonable.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "7af132d3ff882f9dccde19904bc70ba6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "shape medias -> (3,)\nshape desvios -> (3,)\nshape X_est -> (12, 3)\n\u00bfmedia 0 en cada columna? True\ndesviaci\u00f3n 1 en cada columna? True\nDistribuci\u00f3n porcentual por producto:\n [[24.   60.   16.  ]\n [45.   15.   40.  ]\n [33.33 50.   16.67]\n [22.22 66.67 11.11]\n [31.   20.5  48.5 ]]\n\u00bfTodas las filas suman 100? True\nError sin keepdims -> operands could not be broadcast together with shapes (5,3) (5,) \n3 m\u00e1s parecidos:\n\u00cdndice 10 | Distancia: 2.11\n\u00cdndice 7 | Distancia: 3.05\n\u00cdndice 4 | Distancia: 85.05\n3 m\u00e1s parecidos:\n\u00cdndice 7 | Distancia: 0.16\n\u00cdndice 9 | Distancia: 0.81\n\u00cdndice 4 | Distancia: 1.07\nProducto nuevo -> [175.    4.7 307. ]\nM\u00e1s cercano (original) -> \u00edndice 10: [175.     2.6  307.19]\nM\u00e1s cercano (estandar) -> \u00edndice 7: [178.     4.9  306.48]\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "90593d16101a61e943741164930786f1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-simular-repartir-y-predecir-con-x-w\">Ejercicio 10 \u00b7 Simular, repartir y predecir con <code>X @ w</code></h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulo 1.4 \u00b7 secciones 12 a 14</em></span>\n<span class=\"paragraph\">Para terminar, un mini-proyecto con todo lo anterior. Simular\u00e1s ventas de\nTechShop con una semilla fija, separar\u00e1s las observaciones en dos grupos y\nmedir\u00e1s si un modelo lineal hecho a mano <strong>mejora</strong> una referencia muy simple:\npredecir siempre la media.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Con <code>np.random.default_rng(semilla)</code> simula <code>n_productos</code> (200) productos: <code>visitas</code> (enteros de\n   50 a 499), <code>valoracion</code> (uniforme de 1 a 5, con un decimal) y <code>unidades</code>\n   = <code>0.3 \u00b7 visitas + 15 \u00b7 valoracion + ruido</code>, donde el ruido es normal de\n   media 0 y desviaci\u00f3n 12; redondea las unidades a enteros. Construye <code>X</code>\n   <code>(200, 2)</code> e <code>y</code> <code>(200,)</code>, comprueba sus formas con <code>assert</code> y muestra\n   las tres primeras filas de <code>X</code> y los tres primeros valores de <code>y</code>.</li>\n<li>Comprueba la <strong>reproducibilidad</strong>: crea un segundo generador con la misma\n   semilla, repite la simulaci\u00f3n de <code>visitas</code> y comprueba con\n   <code>np.array_equal</code> que obtienes exactamente lo mismo.</li>\n<li><strong>Reparte</strong> con <code>rng.permutation</code>: 160 observaciones para entrenar y 40 para\n   evaluar. Crea <code>X_ent</code>, <code>X_prueba</code>, <code>y_ent</code>, <code>y_prueba</code>, muestra sus\n   <code>shape</code> y comprueba con <code>np.isin</code> que ning\u00fan \u00edndice est\u00e1 en los dos\n   grupos.</li>\n<li>Predice con <code>X_prueba @ w + b</code> usando <code>w = [0.25, 12.0]</code> y <code>b = 0.0</code>.\n   Muestra la <code>shape</code> de la predicci\u00f3n, el <strong>error medio absoluto</strong> (MAE) del\n   modelo y el MAE de la <strong>referencia</strong> (predecir siempre la media de\n   <code>y_ent</code>), ambos en el grupo de prueba y con 2 decimales. Indica cu\u00e1nto\n   mejora (en %).</li>\n<li><strong>Ajusta los pesos a mano</strong>: prueba al menos tres combinaciones de <code>w</code> y\n   <code>b</code> m\u00e1s y qu\u00e9date con la mejor (menor MAE en <strong>entrenamiento</strong>, no en\n   prueba). Muestra una tabla sencilla con las combinaciones probadas y,\n   para la elegida, su MAE en prueba.</li>\n<li>Muestra las <code>shape</code> de <code>X_ent.T</code>, de <code>X_ent.T @ X_ent</code> y de <code>X_ent * w</code>.\n   \u00bfQu\u00e9 diferencia hay entre <code>X_ent * w</code> y <code>X_ent @ w</code>?</li>\n<li><em>Ampliaci\u00f3n (opcional).</em> Ajusta los pesos \u00abde verdad\u00bb con\n   <code>np.linalg.lstsq</code>: a\u00f1ade una columna de unos a <code>X_ent</code> (para el sesgo) y\n   compara el MAE en prueba con el de tu mejor combinaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 se eval\u00faa en el grupo de prueba y no en el de\nentrenamiento? \u00bfMejora tu modelo la referencia? Escribe tambi\u00e9n una frase\nsobre el l\u00edmite de trabajar con datos simulados.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "5b6037b969e583d636b6e3f1ea06db57",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Primeras 3 filas de X:\n [[433.    4.3]\n [130.    1.5]\n [ 61.    3.5]]\nPrimeros 3 valores de y: [223  73  73]\nVisitas id\u00e9nticas con la misma semilla -> True\nShapes -> X_ent: (160, 2), X_prueba: (40, 2), y_ent: (160,), y_prueba: (40,)\nNing\u00fan \u00edndice repetido entre ambos grupos -> True\nshape -> (40,)\nMAE modelo -> 23.47\nMAE referencia -> 30.24\nMejora sobre referencia -> 22.39%\nCombinaciones probadas:\nw                |     b | MAE ent.\n------------------------------------\n[ 0.25 12.  ]    |   0.0 |    23.45\n[ 0.28 14.  ]    |   2.0 |    11.26\n[ 0.3 15. ]      |   0.0 |     9.53\n[ 0.32 16.  ]    |  -3.0 |    10.43\nElegida: w=[ 0.3 15. ], b=0.0 -> MAE en prueba: 10.04\nShape X_ent.T         -> (2, 160)\nShape X_ent.T @ X_ent -> (2, 2)\nShape X_ent * w       -> (160, 2)\nAjuste lstsq -> w: [ 0.3045 13.3754], b: 4.4551\nMAE prueba (lstsq) -> 10.81\nMAE prueba (mejor a mano) -> 10.04\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "b12705f52b5405369d42082df5b818af",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"antes-de-entregar\">Antes de entregar</h2>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He rellenado <code>alumno</code> al principio.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No queda ninguna celda con error.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He escrito la respuesta en todas las celdas \u00abTu respuesta\u00bb.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He usado operaciones vectorizadas, sin bucles sobre los elementos.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He comprobado las <code>shape</code> de <code>X</code> e <code>y</code> y he usado la misma m\u00e1scara en ambas.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No he modificado los datos de partida (he trabajado con <code>.copy()</code>).</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mi c\u00f3digo tiene comentarios donde la l\u00f3gica no es evidente.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

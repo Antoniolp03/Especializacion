@@ -1,0 +1,408 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "4211b3468eb534abc39657c7f23aaf27",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"boletin-1-fundamentos-de-python\">Bolet\u00edn 1 \u00b7 Fundamentos de Python</h1>\n<span class=\"paragraph\"><strong>Programaci\u00f3n de IA \u00b7 Unidad 1 \u00b7 Cap\u00edtulos 1.2 a 1.5</strong>\n(variables y tipos, operadores y expresiones, condicionales y bucles)</span>\n<span class=\"paragraph\">Este bolet\u00edn tiene <strong>10 ejercicios</strong>. Los cuatro primeros repasan variables,\ntipos y operadores; los tres siguientes, las decisiones con <code>if</code>; y los tres\n\u00faltimos, los bucles. El \u00faltimo ejercicio los combina todos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "d84ec76b65270259e26cd9532d3a9cb2",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "39e23e37cb33bb85137f5bbb0dac4f83",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"como-trabajar-con-este-boletin\">C\u00f3mo trabajar con este bolet\u00edn</h2>\n<span class=\"paragraph\"><strong>Estructura de cada ejercicio.</strong></span>\n<ol>\n<li>Una celda con el <strong>enunciado</strong>.</li>\n<li>Una celda de <strong>c\u00f3digo</strong> con los datos ya escritos y huecos para tu soluci\u00f3n.\n   Escribe tu c\u00f3digo debajo de cada apartado.</li>\n<li>En algunos ejercicios, una celda <strong>\u00abTu respuesta\u00bb</strong>: es texto en Markdown.\n   Haz <strong>doble clic</strong> sobre ella para editarla y escribe tu explicaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\"><strong>Reglas de marimo que debes conocer.</strong></span>\n<ul>\n<li>En marimo <strong>un nombre solo puede crearse en una celda</strong>: eso incluye\n  variables, variables de un <code>for</code>, funciones y clases. Si dos celdas crean el\n  mismo nombre, marimo marca un error. La soluci\u00f3n es usar nombres distintos en\n  cada ejercicio o empezar el nombre por <code>_</code> (<code>_total</code>), que lo deja como\n  privado de esa celda.</li>\n<li><strong>No modifiques</strong> las variables de datos que aparecen al principio de cada\n  celda, salvo que el enunciado lo pida.</li>\n<li>Muestra los resultados con <code>print()</code>. Aparecen en la salida de la celda.</li>\n<li>No uses <code>input()</code>: los datos que \"escribir\u00eda una persona\" ya est\u00e1n en\n  variables.</li>\n<li>La <strong>primera celda</strong> (<code>import marimo as mo</code>) es necesaria para que\n  funcionen las celdas de texto: no la borres ni la modifiques. En VS Code\n  se ve aunque est\u00e9 marcada como oculta.</li>\n<li>Antes de entregar, comprueba que <strong>no queda ninguna celda con error</strong>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Qu\u00e9 se valora.</strong> Cada ejercicio punt\u00faa sobre 1 punto. Se valora que el\nresultado sea correcto, que el c\u00f3digo est\u00e9 <strong>comentado y sea legible</strong> (nombres\ndescriptivos) y que <strong>justifiques</strong> las decisiones cuando el enunciado lo pide.\nUn resultado correcto sin explicaci\u00f3n no obtiene la puntuaci\u00f3n completa.</span>\n<span class=\"paragraph\"><strong>Entrega.</strong> Guarda el archivo y entr\u00e9galo en la tarea correspondiente de Moodle.</span>\n<span class=\"paragraph\"><strong>Ampliaciones.</strong> Los apartados marcados como <em>Ampliaci\u00f3n (opcional)</em> no son\nnecesarios para entregar el bolet\u00edn.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "7f87e3903b79e5c1ff21908329b419ad",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-1-variables-y-tipos\">Bloque 1 \u00b7 Variables y tipos</h1>\n<h2 id=\"ejercicio-1-el-ticket-de-compra\">Ejercicio 1 \u00b7 El ticket de compra</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.2</em></span>\n<span class=\"paragraph\">Un cliente de TechShop ha comprado tres ratones inal\u00e1mbricos. El programa de\ncaja guarda estos datos en variables (ya est\u00e1n escritas en la celda de abajo):</span>\n<table>\n<thead>\n<tr>\n<th>Variable</th>\n<th>Contenido</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>producto</code></td>\n<td>nombre del art\u00edculo</td>\n</tr>\n<tr>\n<td><code>precio_unitario</code></td>\n<td>precio de una unidad, en euros</td>\n</tr>\n<tr>\n<td><code>unidades</code></td>\n<td>cu\u00e1ntas unidades se compran</td>\n</tr>\n<tr>\n<td><code>es_socio</code></td>\n<td>si el cliente es socio</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Calcula el <code>subtotal</code> (precio por unidades) y gu\u00e1rdalo en una variable.</li>\n<li>Muestra una l\u00ednea de ticket con una f-string, con este formato (los\n   importes con dos decimales; para ello escribe <code>{subtotal:.2f}</code> dentro de\n   las llaves):</li>\n</ol>\n<div class=\"language-text codehilite\"><pre><span></span><code>&lt;producto&gt; \u2192 &lt;unidades&gt; uds \u00d7 &lt;precio&gt; \u20ac = &lt;subtotal&gt; \u20ac\n</code></pre></div>\n<ol start=\"3\">\n<li>Muestra el <strong>tipo</strong> de cada una de las cinco variables (<code>producto</code>,\n   <code>precio_unitario</code>, <code>unidades</code>, <code>es_socio</code> y <code>subtotal</code>), una por l\u00ednea.</li>\n</ol>\n<span class=\"paragraph\">En la celda \u00abTu respuesta\u00bb explica: \u00bfde qu\u00e9 tipo es <code>subtotal</code> y por qu\u00e9, si\n<code>unidades</code> es un entero? \u00bfQu\u00e9 ocurrir\u00eda si <code>unidades</code> fuese el <strong>texto</strong> <code>\"3\"</code>\nen lugar del n\u00famero <code>3</code>? Indica el tipo de error y por qu\u00e9 Python no lo\nconvierte por su cuenta.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "470840706d3c7903f02bf42d2593a863",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Rat\u00f3n inal\u00e1mbrico -> 3 uds x 24.9 \u20ac = 74.70 \u20ac\nProducto: <class 'str'>\nPrecio unitario: <class 'float'>\nUnidades: <class 'int'>\nEs socio: <class 'bool'>\nSubtotal: <class 'float'>\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c6ffd8a6493537296dd124a86585cfec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Al multiplicar el precio unitario por 3 lo que se genera es un dato de tipo \"float\" ya que cuando multiplicamos un n\u00famero float, el resultado se convierte autm\u00e1ticamente en float. Si unidades fuese \"3\", python lanzar\u00eda un error de tipo \"TypeError\". Python no lo convierte por su cuenta ya que es de tipado fuerte.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "58cac2eb8da3b58ea1c9e91691368356",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-2-datos-que-llegan-como-texto\">Ejercicio 2 \u00b7 Datos que llegan como texto</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.2</em></span>\n<span class=\"paragraph\">Un formulario web devuelve <strong>todo como texto</strong>, igual que <code>input()</code>. Estos son\nlos datos de dos pedidos (no uses <code>input()</code> en marimo: los valores ya est\u00e1n\nescritos):</span>\n<table>\n<thead>\n<tr>\n<th>Variable</th>\n<th>Significado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>cantidad_texto</code></td>\n<td>unidades pedidas</td>\n</tr>\n<tr>\n<td><code>precio_texto</code></td>\n<td>precio unitario, en euros</td>\n</tr>\n<tr>\n<td><code>descuento_a_texto</code></td>\n<td>descuento del pedido A, en %; <strong>texto vac\u00edo</strong> (<code>\"\\\"</code>) si no hay</td>\n</tr>\n<tr>\n<td><code>descuento_b_texto</code></td>\n<td>descuento del pedido B, en %</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Convierte <code>cantidad_texto</code> a <code>int</code> y <code>precio_texto</code> a <code>float</code>.</li>\n<li>Para cada descuento: si el texto est\u00e1 vac\u00edo, guarda <code>None</code>; si no, convi\u00e9rtelo\n   a <code>float</code>. Hazlo con la forma <code>A if condici\u00f3n else B</code>.</li>\n<li>Calcula el importe final de cada pedido: <code>cantidad \u00d7 precio</code> menos su\n   descuento. Si el descuento es <code>None</code>, el porcentaje aplicado es <code>0</code>.\n   Redondea con <code>round(valor, 2)</code> y muestra los dos importes.</li>\n<li>Comprueba con c\u00f3digo: <code>int(float(\"7.5\"))</code> y <code>bool(\"0\")</code>.\n   <strong>No ejecutes</strong> <code>int(\"7.5\")</code> directamente, porque produce un error.</li>\n</ol>\n<span class=\"paragraph\">Habr\u00e1s repetido el c\u00e1lculo para el pedido A y para el B. M\u00e1s adelante, las\nfunciones (cap\u00edtulo 1.8) servir\u00e1n para no repetir ese c\u00f3digo.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 tipo de error produce <code>int(\"7.5\")</code> y por qu\u00e9? \u00bfQu\u00e9\nresultado esperabas para <code>int(float(\"7.5\"))</code> y <code>bool(\"0\")</code>, y coincide con lo\nque has visto? \u00bfPor qu\u00e9 se usa <code>None</code> y no <code>0</code> para \u00abno hay descuento\u00bb?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "13e11dfd1827aca997ddea9a594373ff",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "0a7b1ea6f6006404825f6bf573cf1417",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Si ejecutas int(\"7.5\"), python lanzar\u00e1 un error de tipo \"ValueError\" porque al pasar de un string a un int, python no reconoce el . como un car\u00e1cter v\u00e1lido, por lo tanto lanza un error para detener la ejecuci\u00f3n. Los resultados que me esperaba de las comprobaciones son los mismos que he visto, ya que cuando pasamos un float a int, python siempre va a redondear al n\u00famero m\u00e1s peque\u00f1o. En el caso del bool, el resultado es True ya que \"0\" es una cadena de caracteres con contenido dentro. Se usa None para decir que no hay descuento porque as\u00ed podemos distinguir entre la ausencia de un descuento y un descuento de valor cero.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "ae5db4785f752c632f7530d8dd101d42",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-2-operadores-y-expresiones\">Bloque 2 \u00b7 Operadores y expresiones</h1>\n<h2 id=\"ejercicio-3-predice-y-comprueba\">Ejercicio 3 \u00b7 Predice y comprueba</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.3</em></span>\n<span class=\"paragraph\">En la celda de abajo hay ocho expresiones. <strong>Antes de ejecutar la celda</strong>,\nescribe en el comentario <code># Predicci\u00f3n:</code> de cada una lo que crees que va a\nmostrar. Despu\u00e9s ejecuta y compara.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb elige <strong>dos expresiones</strong> en las que tu predicci\u00f3n fallara o\ndudaras, y explica la regla de Python que determina el resultado. Si has\nacertado todas, explica la 4 y la 5 indicando el orden en que se eval\u00faa cada\noperador.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "2ac49210d288e2e51352b057fe6b66ef",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "5e9be7a19b56a6a2282a0f9ab08793c6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">En la expresi\u00f3n 4, primero se eval\u00faa la potencia, luego la multiplicaci\u00f3n y finalmente se realiza la suma. En la expresi\u00f3n 5, primero se resuelve las comparaciones num\u00e9ricas, despu\u00e9s se aplica el operador l\u00f3gico \"not\" que invierte el primer valor, y por \u00faltimo act\u00faa el operador l\u00f3gico \"or\".</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "d2db46b0cc2e1034b858d8bf743ad6ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-4-el-cambio-de-la-caja\">Ejercicio 4 \u00b7 El cambio de la caja</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.3</em></span>\n<span class=\"paragraph\">El cliente paga un ticket con un billete y la caja debe devolver el cambio con\nla menor cantidad posible de billetes y monedas.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Calcula el cambio en euros (<code>entregado - total_ticket</code>) y expr\u00e9salo en\n   <strong>c\u00e9ntimos como entero</strong> (<code>cambio_centimos</code>). Convertir a c\u00e9ntimos exige\n   redondear: usa <code>round(...)</code>, no <code>int(...)</code>. Comprueba qu\u00e9 da <code>int(...)</code> y\n   an\u00f3talo en la respuesta.</li>\n<li>Con <code>//</code> y <code>%</code> desglosa los c\u00e9ntimos en: billetes de 10 \u20ac, billetes de 5 \u20ac,\n   monedas de 2 \u20ac, monedas de 1 \u20ac y <strong>c\u00e9ntimos sueltos</strong>. En cada paso, la\n   cantidad de piezas es el cociente de dividir lo que queda entre el valor de\n   la pieza, y lo que queda es el resto. Muestra una l\u00ednea por tipo de pieza.</li>\n<li>Comprueba que la suma de todo lo devuelto, en c\u00e9ntimos, coincide con el\n   cambio.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb explica: \u00bfpor qu\u00e9 conviene trabajar con c\u00e9ntimos enteros en\nlugar de con euros decimales? Relaciona tu respuesta con lo que has visto en el\nejercicio 3.</span>\n<span class=\"paragraph\"><strong>Ampliaci\u00f3n (opcional).</strong> Cuando hayas estudiado el cap\u00edtulo 1.5, rehaz el\napartado 2 con un <code>for</code> que recorra la lista <code>[1000, 500, 200, 100]</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "6a135deab8f4fa9ec361466cd270299d",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "bfdce56f53448b0c6d4da9c7b2f4a6bc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Si ponemos \"int(entregado - total_ticket)\", sale como resultado 12. Pienso que es m\u00e1s f\u00e1cil trabajar con c\u00e9ntimos porque para modificar una variable, es mucho m\u00e1s c\u00f3modo y m\u00e1s claro trabajar con un n\u00famero entero, en vez de con un n\u00famero decimal. Adem\u00e1s, que es m\u00e1s f\u00e1cil poder gestionar el cambio de una compra as\u00ed y podemos evitar problemas de precisi\u00f3n, ya que en el ejercicio 3, hacemos la operaci\u00f3n 0.1 + 0.2 pero el resultado no es 0.3, por lo que si trabajamos con n\u00fameros enteros podemos evitar estos problemas de precisi\u00f3n.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "58b497e771205b1cf4ff024a135cb0a9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-5-reglas-de-negocio-con-operadores-logicos\">Ejercicio 5 \u00b7 Reglas de negocio con operadores l\u00f3gicos</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulos 1.3 y 1.4</em></span>\n<span class=\"paragraph\">TechShop aplica estas reglas a cada cliente. En este ejercicio <strong>no hace falta\n<code>if</code></strong>: cada regla es una expresi\u00f3n que produce <code>True</code> o <code>False</code>.</span>\n<table>\n<thead>\n<tr>\n<th>Variable a crear</th>\n<th>Regla</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>envio_gratis</code></td>\n<td>el total es de 60 \u20ac o m\u00e1s, <strong>o</strong> es socio</td>\n</tr>\n<tr>\n<td><code>cupon_aplicable</code></td>\n<td>trae cup\u00f3n (no es <code>None</code>) <strong>y</strong> el cup\u00f3n est\u00e1 en la lista de <code>cupones_validos</code></td>\n</tr>\n<tr>\n<td><code>acceso_preventa</code></td>\n<td>es socio, <strong>o</strong> (lleva 24 meses o m\u00e1s <strong>y</strong> el total es de 80 \u20ac o m\u00e1s)</td>\n</tr>\n<tr>\n<td><code>sin_ventajas</code></td>\n<td>no tiene env\u00edo gratis, ni cup\u00f3n aplicable, ni acceso a la preventa</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Aplica las cuatro reglas a cada uno de los tres clientes y muestra una l\u00ednea\npor cliente con los cuatro resultados.</span>\n<span class=\"paragraph\"><strong>Despu\u00e9s</strong>, para el cliente A, calcula tambi\u00e9n <code>acceso_preventa_alt</code> con esta\notra versi\u00f3n de la regla, y muestra los dos valores:\n<code>(es_socio or meses &gt;= 24) and total &gt;= 80</code>.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 las dos versiones de <code>acceso_preventa</code> dan\nresultados distintos para el cliente A? \u00bfPor qu\u00e9 se comprueba la ausencia de\ncup\u00f3n con <code>is None</code> y no con <code>== ''</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "c40b2350f4d1759730054ee618cea590",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "a213c959b31c2001399fbd8517b81d21",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">En el acceso preventa de A es difente al de A alternativo porque la regla que determina el bool es diferente. En la de A, la regla es si todas las ventajas anteriores eran falsas, en cambio, en la de A alternativo, la regla es si es socio o tiene m\u00e1s de 24 meses, y el total es igual o superior a 80\u20ac. En el caso del cup\u00f3n, se usa is None ya que as\u00ed podemos asegurar que esa variable no tiene ning\u00fan tipo de dato almacenado, ya que si tuviera \"\\\", se podr\u00eda considerar como que en el futuro tenga un valor.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "91ceee8db93ab4dd93998da0b576095e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-3-condicionales\">Bloque 3 \u00b7 Condicionales</h1>\n<h2 id=\"ejercicio-6-tarifa-de-envio\">Ejercicio 6 \u00b7 Tarifa de env\u00edo</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4</em></span>\n<span class=\"paragraph\">TechShop calcula el coste de env\u00edo de un paquete con estas reglas:</span>\n<table>\n<thead>\n<tr>\n<th>Peso del paquete</th>\n<th>Coste base</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>0 kg o menos</td>\n<td>peso no v\u00e1lido</td>\n</tr>\n<tr>\n<td>hasta 1 kg (incluido)</td>\n<td>3,95 \u20ac</td>\n</tr>\n<tr>\n<td>m\u00e1s de 1 kg y hasta 5 kg (incluido)</td>\n<td>5,95 \u20ac</td>\n</tr>\n<tr>\n<td>m\u00e1s de 5 kg y hasta 20 kg (incluido)</td>\n<td>9,95 \u20ac</td>\n</tr>\n<tr>\n<td>m\u00e1s de 20 kg</td>\n<td>no se admite</td>\n</tr>\n</tbody>\n</table>\n<ul>\n<li>Si el destino <strong>no</strong> es la pen\u00ednsula, se suman 6,00 \u20ac de recargo.</li>\n<li>Si el destino es la pen\u00ednsula y el total del pedido es de 60 \u20ac o m\u00e1s, el env\u00edo\n  es <strong>gratis</strong> (coste 0 \u20ac).</li>\n</ul>\n<span class=\"paragraph\"><strong>Se pide:</strong> escribe el programa con <code>if</code>/<code>elif</code>/<code>else</code> (puedes anidar). Debe\nguardar el resultado en una variable y mostrarlo con uno de estos formatos:\n<code>Coste de env\u00edo: &lt;importe&gt; \u20ac</code>, <code>Peso no v\u00e1lido</code> o\n<code>No admitido: supera los 20 kg</code>.</span>\n<span class=\"paragraph\"><strong>Prueba tu programa</strong> con los seis casos de la tabla de \u00abTu respuesta\u00bb,\ncambiando <code>peso_kg</code>, <code>destino</code> y <code>total_pedido</code> en la celda de datos. Anota\nel resultado de cada caso en la tabla. Al entregar, deja en la celda los datos\ndel caso A.</span>\n<span class=\"paragraph\">Adem\u00e1s, responde: \u00bfqu\u00e9 ocurrir\u00eda si pusieras la rama <code>peso_kg &lt;= 5</code> <strong>antes</strong>\nque la de <code>peso_kg &lt;= 1</code>? \u00bfQu\u00e9 casos de la tabla son \u00abl\u00edmites\u00bb y por qu\u00e9\nimporta probarlos?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "00f3bc5cc22ec6bb2d2427cd8e395988",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "fe7418e676c7732e785e952a4de067ca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<table>\n<thead>\n<tr>\n<th>Caso</th>\n<th>Peso</th>\n<th>Destino</th>\n<th>Total pedido</th>\n<th>Resultado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>A</td>\n<td>5 kg</td>\n<td>pen\u00ednsula</td>\n<td>25,00 \u20ac</td>\n<td>5.95 \u20ac</td>\n</tr>\n<tr>\n<td>B</td>\n<td>5,01 kg</td>\n<td>canarias</td>\n<td>40,00 \u20ac</td>\n<td>15.95 \u20ac</td>\n</tr>\n<tr>\n<td>C</td>\n<td>3 kg</td>\n<td>baleares</td>\n<td>75,00 \u20ac</td>\n<td>11.95 \u20ac</td>\n</tr>\n<tr>\n<td>D</td>\n<td>2 kg</td>\n<td>pen\u00ednsula</td>\n<td>60,00 \u20ac</td>\n<td>Gratis</td>\n</tr>\n<tr>\n<td>E</td>\n<td>20,5 kg</td>\n<td>pen\u00ednsula</td>\n<td>100,00 \u20ac</td>\n<td>No admitido: supera los 20kg</td>\n</tr>\n<tr>\n<td>F</td>\n<td>0 kg</td>\n<td>pen\u00ednsula</td>\n<td>30,00 \u20ac</td>\n<td>Peso no v\u00e1lido</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">Si colocaras la condici\u00f3n peso_kg &lt;= 5 antes que la de peso_kg &lt;= 1 en la estructura if-elif, se producir\u00eda un error l\u00f3gico debido al orden de evaluaci\u00f3n. Los valores l\u00edmites son 0, 1, 5 y 20, es importante probarlo para garantizar que un peso caiga justo en el rango que deber\u00eda de estar y reciba el importe de env\u00edo adecuado.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "4c31432edc373b8374c98cfde217194a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-7-validar-un-pedido\">Ejercicio 7 \u00b7 Validar un pedido</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.4</em></span>\n<span class=\"paragraph\">Antes de confirmar un pedido hay que validarlo. Se comprueban <strong>cuatro cosas</strong>,\nen este orden:</span>\n<ol>\n<li>La direcci\u00f3n no puede estar vac\u00eda. Una direcci\u00f3n con solo espacios tambi\u00e9n\n   cuenta como vac\u00eda (usa <code>.strip()</code>).</li>\n<li>Las unidades deben ser mayores que cero.</li>\n<li>Las unidades no pueden superar el <code>stock_disponible</code>.</li>\n<li>El pago debe estar confirmado.</li>\n</ol>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ul>\n<li><strong>a)</strong> Escribe una cadena <code>if</code>/<code>elif</code>/<code>else</code> que guarde en <code>aviso</code> el\n  <strong>primer</strong> problema encontrado, o <code>\"Pedido aceptado\"</code> si no hay ninguno.\n  Muestra <code>aviso</code>.</li>\n<li><strong>b)</strong> Reescr\u00edbelo con <code>if</code> <strong>independientes</strong>, para mostrar <strong>todos</strong> los\n  problemas (uno por l\u00ednea) y, al final, cu\u00e1ntos hay. Si no hay ninguno,\n  muestra <code>Pedido aceptado</code>.</li>\n<li><strong>c)</strong> Con un ternario, guarda en <code>palabra</code> el texto <code>\"unidad\"</code> si hay una\n  unidad y <code>\"unidades\"</code> en otro caso, y muestra <code>Pedido de &lt;n&gt; &lt;palabra&gt;</code>.</li>\n</ul>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 el apartado a) y el b) no muestran lo mismo con\nestos datos? \u00bfEn qu\u00e9 situaci\u00f3n elegir\u00edas cada uno?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "2c7f5d15a94f82549c7dc37dcf9393d6",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "9111df4454b5192f66310e977bf28fd7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">No muestran el mismo resultado porque en el primer bloque lo que se busca es que el sistema muestre \u00fanicamente el primer problema que encuente, por otro lado, en el segundo bloque, lo que se busca es que el sistema diga la cantidad de errores que ha encontrado. Yo elegir\u00eda la primera opci\u00f3n si lo que busco es solucionar los problemas uno a uno, pero en el caso que quiera saber cuantos errores hay, escoger\u00eda la opci\u00f3n dos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "923fe7e949a27c0ea191b0ad2e7b8faa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-4-bucles\">Bloque 4 \u00b7 Bucles</h1>\n<h2 id=\"ejercicio-8-el-cierre-de-caja\">Ejercicio 8 \u00b7 El cierre de caja</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5</em></span>\n<span class=\"paragraph\">La caja registra los importes del d\u00eda en una lista, en el orden en que ocurren:</span>\n<ul>\n<li>un importe <strong>positivo</strong> es una venta;</li>\n<li>un importe <strong>negativo</strong> es una devoluci\u00f3n (no cuenta como venta);</li>\n<li>un importe <strong>igual a 0</strong> indica el <strong>cierre de caja</strong>: lo que haya despu\u00e9s\n  pertenece a otra jornada y no debe procesarse.</li>\n</ul>\n<span class=\"paragraph\"><strong>Se pide:</strong> con <strong>un \u00fanico bucle</strong> <code>for</code> calcula y muestra:</span>\n<ol>\n<li>n\u00famero de ventas y total de ventas;</li>\n<li>total devuelto (en positivo);</li>\n<li>neto de caja (ventas menos devoluciones);</li>\n<li>ticket medio (total de ventas entre n\u00famero de ventas) y la venta m\u00e1s alta.</li>\n</ol>\n<span class=\"paragraph\">Si no hay ninguna venta, el ticket medio no se puede calcular: muestra\n<code>Sin ventas</code> en lugar de dividir entre cero. Para la venta m\u00e1s alta, no\ninicies la variable en <code>0</code> ni en un valor inventado: justifica tu elecci\u00f3n.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpara qu\u00e9 sirven aqu\u00ed <code>break</code> y <code>continue</code>? Sustituye el\n<code>break</code> por <code>continue</code>, ejecuta y anota cu\u00e1nto cambia el total de ventas y por\nqu\u00e9. Deja el <code>break</code> al entregar.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "01642a313f2b1d02042e0d89841d6c72",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "5c6cd69826e3608041f10949a10d7c78",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Para inicializar la variable de \"venta_mas_alta\" he decidido asignarle None ya que as\u00ed podemos decir que esa variable no tiene ning\u00fan tipo de dato dentro. Break sirve para salir del bucle, por ejemplo, en mi ejercicio lo uso para salir del bucle cuando encuntra un importe de 0\u20ac. El continue sirve para seguir con el bucle y no se saldr\u00eda, como si har\u00eda el break. Si usamos continue en vez de break en este ejercicio, el resultado ser\u00eda que las ventas que encontramos despu\u00e9s del 0 (que ser\u00edan de otro d\u00eda) tambi\u00e9n se sumar\u00edan a las ventas de hoy. En el resultado cambia lo siguiente:</span>\n<span class=\"paragraph\">Break:\nN\u00famero de ventas: 5\nTotal de ventas: 523.15 \u20ac\nNeto de caja: 499.4 \u20ac\nTicket medio: 104.63 \u20ac\nVenta m\u00e1s alta: 310.0 \u20ac</span>\n<span class=\"paragraph\">Continue:\nN\u00famero de ventas: 7\nTotal de ventas: 588.05 \u20ac\nNeto de caja: 564.3 \u20ac\nTicket medio: 84.00714285714285 \u20ac\nVenta m\u00e1s alta: 310.0 \u20ac</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "458b6d86b4685ad152918f7ff17b4c87",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-9-cuanto-aguanta-el-stock\">Ejercicio 9 \u00b7 \u00bfCu\u00e1nto aguanta el stock?</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5</em></span>\n<span class=\"paragraph\">Un art\u00edculo tiene <code>existencias_iniciales</code> unidades. El primer d\u00eda se venden\n<code>venta_primer_dia</code> unidades, y cada d\u00eda se vende <code>aumento_diario</code> m\u00e1s que el\nanterior. Hay que hacer un pedido al proveedor en cuanto las existencias\n<strong>bajen del punto de reposici\u00f3n o lleguen a \u00e9l</strong> (es decir, cuando dejen de\nser mayores que <code>punto_reposicion</code>).</span>\n<span class=\"paragraph\"><strong>Se pide:</strong> con un <code>while</code>, simula los d\u00edas y, en cada vuelta, muestra\n<code>D\u00eda &lt;n&gt;: venta &lt;v&gt; \u2192 existencias &lt;e&gt;</code>. Al terminar, muestra el d\u00eda en que\nse llega al punto de reposici\u00f3n y cu\u00e1ntas unidades quedan.</span>\n<span class=\"paragraph\"><strong>Antes de ejecutar</strong>, haz a mano la tabla de traza de las <strong>tres primeras\nvueltas</strong> (en \u00abTu respuesta\u00bb) y comp\u00e1rala con la salida del programa.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb responde adem\u00e1s:</span>\n<ul>\n<li>\u00bfQu\u00e9 comprueba el <code>while</code> al empezar cada vuelta? \u00bfPor qu\u00e9 es necesaria una\n  vuelta m\u00e1s cuando las existencias valen 104 y el punto es 100?</li>\n<li>\u00bfQu\u00e9 l\u00ednea de tu bucle, si la borras, lo convierte en infinito?</li>\n<li>\u00bfPor qu\u00e9 aqu\u00ed es m\u00e1s natural un <code>while</code> que un <code>for</code>?</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "477f4fe0dcdd141751e774fa3e08472f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "6784238ee0cc7c0837ccc736414839f7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Tabla de traza (tres primeras vueltas):</span>\n<table>\n<thead>\n<tr>\n<th>D\u00eda</th>\n<th>Venta del d\u00eda</th>\n<th>Existencias al final del d\u00eda</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>30</td>\n<td>370</td>\n</tr>\n<tr>\n<td>2</td>\n<td>32</td>\n<td>338</td>\n</tr>\n<tr>\n<td>3</td>\n<td>34</td>\n<td>304</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">El while comprueba que las existencias iniciales son mayores que el punto de reposici\u00f3n. Es necesaria una vuelta m\u00e1s cuando las existencias son 104 porque el sistema deja de vender cuando las existencias son menores de 100, por lo tanto, al ser 104, el programa sigue haciendo la venta. Ser\u00eda un bucle infinito si borro la l\u00ednea de \"existencias_iniciales -= venta_primer_dia\" ya que en esta l\u00ednea es donde restamos las ventas de las existencias, si borro esta l\u00ednea, no se restar\u00edan y por lo tanto el bucle no parar\u00eda nunca. Es m\u00e1s natural un while que un for porque el while da vueltas hasta que se cumpla la condici\u00f3n que se le ha indicado, en cambio, un bucle for da unas vueltas indicadas, y no hasta que se cumpla una condici\u00f3n.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "860243f61acec89811d7aa1394ff7e74",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-el-simulador-de-caja-ejercicio-integrador\">Ejercicio 10 \u00b7 El simulador de caja (ejercicio integrador)</h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulos 1.2 a 1.5</em></span>\n<span class=\"paragraph\">La caja procesa una lista de <strong>\u00f3rdenes</strong> de texto, una detr\u00e1s de otra. Cada\nproducto cuesta <code>precio_producto</code> euros. Las \u00f3rdenes son:</span>\n<table>\n<thead>\n<tr>\n<th>Orden</th>\n<th>Efecto</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>producto</code></td>\n<td>suma una unidad a los art\u00edculos y su precio al total</td>\n</tr>\n<tr>\n<td><code>descuento</code></td>\n<td>aplica un 10 % de descuento <strong>al total acumulado en ese momento</strong>, pero <strong>solo una vez</strong>. Si ya se aplic\u00f3, muestra <code>El descuento ya est\u00e1 aplicado</code></td>\n</tr>\n<tr>\n<td><code>cobrar</code></td>\n<td>muestra <code>Ticket: &lt;n&gt; art\u00edculos \u2192 &lt;total&gt; \u20ac</code> y <strong>termina</strong> (las \u00f3rdenes siguientes no se procesan)</td>\n</tr>\n<tr>\n<td>cualquier otra</td>\n<td>muestra <code>Orden desconocida: &lt;orden&gt;</code> y contin\u00faa</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">El teclado de la caja es poco fiable: la misma orden puede llegar con\nmay\u00fasculas o con espacios alrededor, y debe tratarse igual (<code>\"Producto\"</code>,\n<code>\"PRODUCTO \"</code> y <code>\"producto\"</code> son la misma orden). En <code>Orden desconocida</code> muestra\nla orden <strong>tal como lleg\u00f3</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong> programa el simulador con un <code>for</code> sobre <code>ordenes</code>, las\nvariables auxiliares que necesites (un contador, un acumulador y una\nvariable que recuerde si el descuento ya se aplic\u00f3) y <code>if</code>/<code>elif</code>/<code>else</code>.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 variable hace de \u00abinterruptor\u00bb y por qu\u00e9 es necesaria?\n\u00bfQu\u00e9 cambiar\u00eda si no pusieras <code>break</code> en la orden <code>cobrar</code>? Concreta el\nefecto con estos datos.</span>\n<span class=\"paragraph\"><strong>Ampliaci\u00f3n (opcional).</strong> Reescribe la cadena <code>if</code>/<code>elif</code> con <code>match</code>/<code>case</code>\n(cap\u00edtulo 1.4) y explica en una frase qu\u00e9 ventaja y qu\u00e9 l\u00edmite tiene.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "dd604bd62055c407207b278ae088c59f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "El descuento ya est\u00e1 aplicado\nOrden desconocida: devolver\nTicket: 3 art\u00edculos -> 35.0 \u20ac\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TXez",
+      "code_hash": "80a4f5f7acb59c26a96fcf188c9c74ca",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">La variable interruptor ser\u00eda la variable de \"cupon_aplicado\", esta variable est\u00e1 desactivada (False), en el caso de que haya un cup\u00f3n, la variable se activa (True) e impide que el sistema vuelva a aplicar otro descuento. Si no pusieramos break cuando la orden es \"cobrar\", el sistema seguir\u00eda a\u00f1adiendo productos al total ya que el bucle no parar\u00eda, adem\u00e1s no mostrar\u00eda el ticket final, \u00fanicamente mostrar\u00eda el ticket que hab\u00eda antes de llegar a \"cobrar\".</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "1af2f9200ff709d823c257025ee034a1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"antes-de-entregar\">Antes de entregar</h2>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He rellenado <code>alumno</code> al principio.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No queda ninguna celda con error.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He dejado los datos originales de cada ejercicio (ejercicios 6 y 8).</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He escrito la respuesta en las celdas \u00abTu respuesta\u00bb donde se pide.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mi c\u00f3digo tiene comentarios donde la l\u00f3gica no es evidente.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
